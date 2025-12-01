@@ -1,0 +1,304 @@
+/* ============================================
+   CSS VARIABLES & COLOR SCHEME
+   ============================================ */
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --container-bg: white;
+    --container-bg-dark: #2d2d44;
+    --text-color: #333;
+    --text-color-dark: #e0e0e0;
+    --display-bg: #222;
+    --display-bg-dark: #1a1a1a;
+    --display-text: #00d4ff;
+    --button-number-bg: #f0f0f0;
+    --button-number-bg-dark: #3a3a4a;
+    --button-number-text: #333;
+    --button-number-text-dark: #e0e0e0;
+    --button-operator-bg: #667eea;
+    --button-operator-bg-dark: #5a5a7a;
+    --button-hover-number: #e0e0e0;
+    --button-hover-number-dark: #4a4a5a;
+    --button-hover-operator: #5568d3;
+    --button-hover-operator-dark: #4a4a6a;
+    --history-bg: #f9f9f9;
+    --history-bg-dark: #3a3a4a;
+    --history-text: #666;
+    --history-text-dark: #aaa;
+    --history-border: #ddd;
+    --history-border-dark: #555;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 10px;
+    margin: 0;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme {
+    background: var(--bg-gradient-dark);
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+
+.container {
+    background: var(--container-bg);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, color 0.3s ease;
+    overflow-y: auto;
+}
+
+body.dark-theme .container {
+    background: var(--container-bg-dark);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin: 8px 0;
+    font-size: 22px;
+    flex: 1;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme h1 {
+    color: var(--text-color-dark);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   DISPLAY SCREEN
+   ============================================ */
+
+.display {
+    background: var(--display-bg);
+    color: var(--display-text);
+    font-size: 24px;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: right;
+    margin-bottom: 12px;
+    font-family: 'Courier New', monospace;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* ============================================
+   BUTTON GRID LAYOUT
+   ============================================ */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.advanced-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   BUTTON COMPONENT STYLES
+   ============================================ */
+
+button {
+    padding: 14px 8px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Number buttons */
+.number {
+    background: var(--button-number-bg);
+    color: var(--button-number-text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.number:hover {
+    background: var(--button-hover-number);
+}
+
+body.dark-theme .number {
+    background: white;
+    color: black;
+}
+
+body.dark-theme .number:hover {
+    background: #e0e0e0;
+}
+
+/* Operator buttons */
+.operator {
+    background: var(--button-operator-bg);
+    color: white;
+    transition: background 0.3s ease;
+}
+
+.operator:hover {
+    background: var(--button-hover-operator);
+}
+
+body.dark-theme .operator {
+    background: var(--button-operator-bg);
+}
+
+body.dark-theme .operator:hover {
+    background: var(--button-hover-operator);
+}
+
+/* Clear button */
+.clear {
+    background: #ff6b6b;
+    color: white;
+    grid-column: span 2;
+    transition: background 0.3s ease;
+}
+
+.clear:hover {
+    background: #ee5a52;
+}
+
+/* Equals button */
+.equals {
+    background: #42c68f;
+    color: white;
+    grid-column: span 2;
+    transition: background 0.3s ease;
+}
+
+.equals:hover {
+    background: #36a870;
+}
+
+/* Advanced operation buttons */
+.advanced {
+    background: #ffa502;
+    color: white;
+    padding: 10px;
+    font-size: 12px;
+    transition: background 0.3s ease;
+}
+
+.advanced:hover {
+    background: #ff8c00;
+}
+
+/* ============================================
+   HISTORY SECTION
+   ============================================ */
+
+.history {
+    background: var(--history-bg);
+    border: 1px solid var(--history-border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 8px;
+    max-height: 80px;
+    overflow-y: auto;
+    flex-grow: 1;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .history {
+    background: var(--history-bg-dark);
+    border-color: var(--history-border-dark);
+}
+
+.history h3 {
+    font-size: 12px;
+    color: #667eea;
+    margin-bottom: 4px;
+}
+
+.history-item {
+    font-size: 11px;
+    color: var(--history-text);
+    padding: 2px;
+    border-bottom: 1px solid var(--history-border);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .history-item {
+    color: var(--history-text-dark);
+    border-bottom-color: var(--history-border-dark);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}

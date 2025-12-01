@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --container-bg: white;
+            --container-bg-dark: #2d2d44;
+            --text-color: #333;
+            --text-color-dark: #e0e0e0;
+            --display-bg: #222;
+            --display-bg-dark: #1a1a1a;
+            --display-text: #00d4ff;
+            --button-number-bg: #f0f0f0;
+            --button-number-bg-dark: #3a3a4a;
+            --button-number-text: #333;
+            --button-number-text-dark: #e0e0e0;
+            --button-operator-bg: #667eea;
+            --button-operator-bg-dark: #5a5a7a;
+            --button-hover-number: #e0e0e0;
+            --button-hover-number-dark: #4a4a5a;
+            --button-hover-operator: #5568d3;
+            --button-hover-operator-dark: #4a4a6a;
+            --history-bg: #f9f9f9;
+            --history-bg-dark: #3a3a4a;
+            --history-text: #666;
+            --history-text-dark: #aaa;
+            --history-border: #ddd;
+            --history-border-dark: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 10px;
+            margin: 0;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-theme {
+            background: var(--bg-gradient-dark);
+        }
+
+        .container {
+            background: var(--container-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-y: auto;
+        }
+
+        body.dark-theme .container {
+            background: var(--container-bg-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin: 8px 0;
+            font-size: 22px;
+            flex: 1;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-theme h1 {
+            color: var(--text-color-dark);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.2);
+        }
+
+        .display {
+            background: var(--display-bg);
+            color: var(--display-text);
+            font-size: 24px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: right;
+
+            margin-bottom: 12px;
+            font-family: 'Courier New', monospace;
+            word-wrap: break-word;
+            word-break: break-all;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        button {
+            padding: 14px 8px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .number {
+            background: var(--button-number-bg);
+            color: var(--button-number-text);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .number:hover {
+            background: var(--button-hover-number);
+        }
+
+        .operator {
+            background: var(--button-operator-bg);
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .operator:hover {
+            background: var(--button-hover-operator);
+        }
+
+        .equals {
+            background: #42c68f;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background: #36a870;
+        }
+
+        .clear {
+            background: #ff6b6b;
+            color: white;
+            grid-column: span 2;
+            transition: background 0.3s ease;
+        }
+
+        .clear:hover {
+            background: #ee5a52;
+        }
+
+        .equals {
+            background: #42c68f;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .equals:hover {
+            background: #36a870;
+        }
+
+        .advanced-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .advanced {
+            background: #ffa502;
+            color: white;
+            padding: 10px;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .advanced:hover {
+            background: #ff8c00;
+        }
+
+        .history {
+            background: var(--history-bg);
+            border: 1px solid var(--history-border);
+            border-radius: 10px;
+            padding: 8px;
+            margin-top: 8px;
+            max-height: 80px;
+            overflow-y: auto;
+            flex-grow: 1;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-theme .history {
+            background: var(--history-bg-dark);
+            border-color: var(--history-border-dark);
+        }
+
+        .history h3 {
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .history-item {
+            font-size: 11px;
+            color: var(--history-text);
+            padding: 2px;
+            border-bottom: 1px solid var(--history-border);
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-theme .history-item {
+            color: var(--history-text-dark);
+            border-bottom-color: var(--history-border-dark);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧮 Calculator</h1>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Theme">🌙</button>
+        </div>
+        
+        <div class="display" id="display"></div>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">Clear</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+            
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
+            
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendDecimal()">.</button>
+            
+            <button class="number" onclick="appendNumber('0')">0</button>
+            <button class="equals" onclick="calculate()">=</button>
+            <button class="operator" onclick="toggleSign()">+/−</button>
+        </div>
+
+        <div class="advanced-buttons">
+            <button class="advanced" onclick="calculateSquareRoot()">√</button>
+            <button class="advanced" onclick="calculatePower()">x²</button>
+            <button class="advanced" onclick="calculatePowerCustom()">x^y</button>
+            <button class="advanced" onclick="appendOperator('%')">%</button>
+        </div>
+
+        <div class="history">
+            <h3>History</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let historyList = document.getElementById('historyList');
+        let currentInput = '';
+        let operator = null;
+        let previousValue = null;
+        let shouldResetDisplay = false;
+        let history = [];
+        let displayExpression = ''; // To show the full expression with symbols
+
+        const operatorSymbols = {
+            '+': '+',
+            '-': '−',
+            '*': '×',
+            '/': '÷',
+            '%': '%'
+        };
+
+        function updateDisplay() {
+            if (displayExpression) {
+                display.textContent = displayExpression + ' ' + currentInput;
+            } else {
+                display.textContent = currentInput;
+            }
+        }
+
+        function appendNumber(num) {
+            if (shouldResetDisplay) {
+                currentInput = num;
+                shouldResetDisplay = false;
+            } else {
+                if (currentInput === '0' || currentInput === '') {
+                    currentInput = num;
+                } else {
+                    currentInput += num;
+                }
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (operator !== null && !shouldResetDisplay && currentInput !== '') {
+                calculate();
+            }
+            previousValue = parseFloat(currentInput) || 0;
+            operator = op;
+            displayExpression = previousValue + ' ' + operatorSymbols[op];
+            shouldResetDisplay = true;
+            currentInput = '';
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldResetDisplay) {
+                currentInput = '0.';
+                shouldResetDisplay = false;
+            } else if (currentInput === '') {
+                currentInput = '0.';
+            } else if (currentInput.indexOf('.') === -1) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            let num = parseFloat(currentInput);
+            currentInput = String(num * -1);
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '';
+            operator = null;
+            previousValue = null;
+            shouldResetDisplay = false;
+            displayExpression = '';
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (operator === null || previousValue === null) return;
+
+            let current = parseFloat(currentInput);
+            let result;
+
+            switch (operator) {
+                case '+':
+                    result = previousValue + current;
+                    break;
+                case '-':
+                    result = previousValue - current;
+                    break;
+                case '*':
+                    result = previousValue * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        alert('Cannot divide by zero!');
+                        clearDisplay();
+                        return;
+                    }
+                    result = previousValue / current;
+                    break;
+                case '%':
+                    result = previousValue % current;
+                    break;
+                default:
+                    return;
+            }
+
+            const calculation = `${previousValue} ${operator} ${current} = ${result}`;
+            addToHistory(calculation);
+
+            currentInput = String(result);
+            operator = null;
+            previousValue = null;
+            displayExpression = '';
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function calculateSquareRoot() {
+            let num = parseFloat(currentInput);
+            if (num < 0) {
+                alert('Cannot calculate square root of negative number!');
+                return;
+            }
+            let result = Math.sqrt(num);
+            addToHistory(`√${num} = ${result}`);
+            currentInput = String(result);
+            displayExpression = '';
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function calculatePower() {
+            let num = parseFloat(currentInput);
+            let result = num * num;
+            addToHistory(`${num}² = ${result}`);
+            currentInput = String(result);
+            displayExpression = '';
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function calculatePowerCustom() {
+            let base = parseFloat(currentInput);
+            let exponent = prompt('Enter exponent:');
+            if (exponent === null) return;
+
+            exponent = parseFloat(exponent);
+            let result = Math.pow(base, exponent);
+            addToHistory(`${base}^${exponent} = ${result}`);
+            currentInput = String(result);
+            displayExpression = '';
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function addToHistory(calculation) {
+            history.unshift(calculation);
+            if (history.length > 10) history.pop();
+
+            historyList.innerHTML = history.map(item => 
+                `<div class="history-item">${item}</div>`
+            ).join('');
+        }
+
+        // Keyboard support
+        document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('keydown', function(event) {
+                const key = event.key;
+
+                // Number keys (0-9)
+                if (key >= '0' && key <= '9') {
+                    appendNumber(key);
+                    event.preventDefault();
+                }
+                // Operators
+                else if (key === '+') {
+                    appendOperator('+');
+                    event.preventDefault();
+                }
+                else if (key === '-') {
+                    appendOperator('-');
+                    event.preventDefault();
+                }
+                else if (key === '*') {
+                    appendOperator('*');
+                    event.preventDefault();
+                }
+                else if (key === '/') {
+                    appendOperator('/');
+                    event.preventDefault();
+                }
+                else if (key === '%') {
+                    appendOperator('%');
+                    event.preventDefault();
+                }
+                // Decimal point
+                else if (key === '.') {
+                    appendDecimal();
+                    event.preventDefault();
+                }
+                // Enter or equals
+                else if (key === 'Enter' || key === '=') {
+                    calculate();
+                    event.preventDefault();
+                }
+                // Backspace to clear last digit
+                else if (key === 'Backspace') {
+                    if (currentInput.length > 1) {
+                        currentInput = currentInput.slice(0, -1);
+                    } else {
+                        currentInput = '';
+                    }
+                    updateDisplay();
+                    event.preventDefault();
+                }
+                // Escape to clear all
+                else if (key === 'Escape') {
+                    clearDisplay();
+                    event.preventDefault();
+                }
+                // Space for sign toggle
+                else if (key === ' ') {
+                    toggleSign();
+                    event.preventDefault();
+                }
+            });
+        });
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeToggle = document.getElementById('themeToggle');
+            const isDarkTheme = document.body.classList.contains('dark-theme');
+            themeToggle.textContent = isDarkTheme ? '☀️' : '🌙';
+            
+            // Save theme preference to localStorage
+            localStorage.setItem('theme', isDarkTheme ? 'dark' : 'light');
+        }
+
+        // Load theme preference on page load
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeToggle.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-theme');
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        // Load theme preference when page loads
+        loadThemePreference();
+
+        updateDisplay();
+    </script>
+</body>
+</html>

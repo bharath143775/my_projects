@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎮 Sudoku Game</h1>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Theme">🌙</button>
+                <button class="new-game-btn" id="newGameBtn">New Game</button>
+            </div>
+        </div>
+
+        <!-- Top Info Bar -->
+        <div class="top-info-bar">
+            <div class="info-item">
+                <span class="label">Level:</span>
+                <span class="difficulty" id="difficulty">Easy</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Time:</span>
+                <span class="timer" id="timer">00:00</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Empty:</span>
+                <span class="empty-cells" id="emptyCells">0</span>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="main-game-area">
+            <!-- Left Side: Sudoku Grid (70%) -->
+            <div class="game-section">
+                <div class="sudoku-container">
+                    <div class="sudoku-grid" id="sudokuGrid"></div>
+                </div>
+
+                <!-- Number Buttons at Bottom of Grid -->
+                <div class="number-buttons">
+                    <button class="number-btn" data-number="0">0</button>
+                    <button class="number-btn" data-number="1">1</button>
+                    <button class="number-btn" data-number="2">2</button>
+                    <button class="number-btn" data-number="3">3</button>
+                    <button class="number-btn" data-number="4">4</button>
+                    <button class="number-btn" data-number="5">5</button>
+                    <button class="number-btn" data-number="6">6</button>
+                    <button class="number-btn" data-number="7">7</button>
+                    <button class="number-btn" data-number="8">8</button>
+                    <button class="number-btn" data-number="9">9</button>
+                </div>
+            </div>
+
+            <!-- Right Side: Controls (30%) -->
+            <div class="controls-section">
+                <!-- Difficulty Selection -->
+                <div class="difficulty-selector">
+                    <span class="label">Difficulty:</span>
+                    <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    <button class="difficulty-btn" data-difficulty="expert">Expert</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Mistakes:</span>
+                        <span class="stat-value" id="mistakes">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Solved:</span>
+                        <span class="stat-value" id="solved">0/81</span>
+                    </div>
+                </div>
+
+                <!-- Message Display -->
+                <div class="message" id="message"></div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn clear-btn" id="clearBtn">Clear Cell</button>
+                    <button class="action-btn hint-btn" id="hintBtn">Get Hint</button>
+                    <button class="action-btn check-btn" id="checkBtn">Check</button>
+                    <button class="action-btn pause-btn" id="pauseBtn">⏸ Pause</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div class="pause-overlay" id="pauseOverlay"></div>
+    <div class="pause-message" id="pauseMessage">
+        <h3>⏸ Game Paused</h3>
+        <p>Take a break! Your game is saved.</p>
+        <div class="pause-button-group">
+            <button class="pause-btn-action pause-btn-resume" id="resumeBtn">Resume Game</button>
+            <button class="pause-btn-action pause-btn-menu" id="pauseMenuBtn">New Game</button>
+        </div>
+    </div>
+
+    <!-- Celebration Popup -->
+    <div class="celebration-popup" id="celebrationPopup">
+        <div class="celebration-content">
+            <div class="fireworks">
+                <span class="cracker">🎉</span>
+                <span class="cracker">✨</span>
+                <span class="cracker">🎊</span>
+                <span class="cracker">⭐</span>
+                <span class="cracker">🎉</span>
+            </div>
+            <h2>🎮 Congratulations!</h2>
+            <p>You've Completed the Puzzle!</p>
+            <div class="celebration-buttons">
+                <button class="celebration-btn play-again" id="playAgainBtn">Play Again</button>
+                <button class="celebration-btn select-level" id="selectLevelBtn">Select Level</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
